@@ -1,0 +1,890 @@
+2026-02-02 16:44:29,959 p=29233 u=daniel n=ansible WARNING| [WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'
+
+2026-02-02 16:44:30,501 p=29233 u=daniel n=ansible ERROR| [ERROR]: Empty playbook, nothing to do: /home/daniel/ansible-lab/playbooks/site.yml
+
+2026-02-02 16:47:59,307 p=29249 u=daniel n=ansible INFO| {
+    "_meta": {
+        "hostvars": {},
+        "profile": "inventory_legacy"
+    },
+    "all": {
+        "children": [
+            "ungrouped"
+        ]
+    }
+}
+2026-02-02 16:48:27,474 p=29254 u=daniel n=ansible WARNING| [WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'
+
+2026-02-02 17:02:04,000 p=29351 u=daniel n=ansible INFO| {
+    "_meta": {
+        "hostvars": {
+            "dev-server": {
+                "ansible_host": "192.168.100.11",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "daniel",
+                "groups_list": [
+                    {
+                        "gid": 3000,
+                        "name": "developers"
+                    },
+                    {
+                        "gid": 3001,
+                        "name": "operators"
+                    },
+                    {
+                        "gid": 3002,
+                        "name": "docker"
+                    }
+                ],
+                "users_list": [
+                    {
+                        "group": "developers",
+                        "groups": [
+                            "developers",
+                            "docker"
+                        ],
+                        "name": "devuser",
+                        "shell": "/bin/bash",
+                        "ssh_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation",
+                        "sudo": true,
+                        "sudo_nopasswd": false,
+                        "uid": 2000
+                    },
+                    {
+                        "group": "operators",
+                        "groups": [
+                            "operators"
+                        ],
+                        "name": "opsuser",
+                        "shell": "/bin/bash",
+                        "ssh_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation",
+                        "sudo": true,
+                        "sudo_nopasswd": true,
+                        "uid": 2001
+                    }
+                ]
+            },
+            "prod-server": {
+                "ansible_host": "192.168.100.12",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "daniel",
+                "groups_list": [
+                    {
+                        "gid": 3000,
+                        "name": "developers"
+                    },
+                    {
+                        "gid": 3001,
+                        "name": "operators"
+                    },
+                    {
+                        "gid": 3002,
+                        "name": "docker"
+                    }
+                ],
+                "users_list": [
+                    {
+                        "group": "developers",
+                        "groups": [
+                            "developers",
+                            "docker"
+                        ],
+                        "name": "devuser",
+                        "shell": "/bin/bash",
+                        "ssh_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation",
+                        "sudo": true,
+                        "sudo_nopasswd": false,
+                        "uid": 2000
+                    },
+                    {
+                        "group": "operators",
+                        "groups": [
+                            "operators"
+                        ],
+                        "name": "opsuser",
+                        "shell": "/bin/bash",
+                        "ssh_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation",
+                        "sudo": true,
+                        "sudo_nopasswd": true,
+                        "uid": 2001
+                    }
+                ]
+            }
+        },
+        "profile": "inventory_legacy"
+    },
+    "all": {
+        "children": [
+            "ungrouped",
+            "production",
+            "development"
+        ]
+    },
+    "development": {
+        "hosts": [
+            "dev-server"
+        ]
+    },
+    "production": {
+        "hosts": [
+            "prod-server"
+        ]
+    }
+}
+2026-02-02 17:04:34,712 p=29364 u=daniel n=ansible ERROR| [ERROR]: Task failed: Data could not be sent to remote host "192.168.100.11". Make sure this host can be reached over ssh: Warning: Permanently added '192.168.100.11' (ED25519) to the list of known hosts.
+daniel@192.168.100.11: Permission denied (publickey,password).
+Origin: <adhoc 'ping' task>
+
+{'action': 'ping', 'args': {}, 'timeout': 0, 'async_val': 0, 'poll': 15}
+
+
+2026-02-02 17:04:34,713 p=29364 u=daniel n=ansible INFO| dev-server | UNREACHABLE! => {
+    "changed": false,
+    "msg": "Task failed: Data could not be sent to remote host \"192.168.100.11\". Make sure this host can be reached over ssh: Warning: Permanently added '192.168.100.11' (ED25519) to the list of known hosts.\r\ndaniel@192.168.100.11: Permission denied (publickey,password).",
+    "unreachable": true
+}
+2026-02-02 17:04:34,814 p=29364 u=daniel n=ansible ERROR| [ERROR]: Task failed: Data could not be sent to remote host "192.168.100.12". Make sure this host can be reached over ssh: daniel@192.168.100.12: Permission denied (publickey,password).
+Origin: <adhoc 'ping' task>
+
+{'action': 'ping', 'args': {}, 'timeout': 0, 'async_val': 0, 'poll': 15}
+
+
+2026-02-02 17:04:34,814 p=29364 u=daniel n=ansible INFO| prod-server | UNREACHABLE! => {
+    "changed": false,
+    "msg": "Task failed: Data could not be sent to remote host \"192.168.100.12\". Make sure this host can be reached over ssh: daniel@192.168.100.12: Permission denied (publickey,password).",
+    "unreachable": true
+}
+2026-02-02 17:09:56,272 p=29589 u=daniel n=ansible ERROR| [ERROR]: Task failed: Data could not be sent to remote host "192.168.100.11". Make sure this host can be reached over ssh: daniel@192.168.100.11: Permission denied (publickey,password).
+Origin: <adhoc 'ping' task>
+
+{'action': 'ping', 'args': {}, 'timeout': 0, 'async_val': 0, 'poll': 15}
+
+
+2026-02-02 17:09:56,272 p=29589 u=daniel n=ansible INFO| dev-server | UNREACHABLE! => {
+    "changed": false,
+    "msg": "Task failed: Data could not be sent to remote host \"192.168.100.11\". Make sure this host can be reached over ssh: daniel@192.168.100.11: Permission denied (publickey,password).",
+    "unreachable": true
+}
+2026-02-02 17:09:56,808 p=29589 u=daniel n=ansible INFO| prod-server | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-02-02 17:12:02,100 p=29608 u=daniel n=ansible ERROR| [ERROR]: Task failed: Data could not be sent to remote host "192.168.100.11". Make sure this host can be reached over ssh: daniel@192.168.100.11: Permission denied (publickey,password).
+Origin: <adhoc 'ping' task>
+
+{'action': 'ping', 'args': {}, 'timeout': 0, 'async_val': 0, 'poll': 15}
+
+
+2026-02-02 17:12:02,102 p=29608 u=daniel n=ansible INFO| dev-server | UNREACHABLE! => {
+    "changed": false,
+    "msg": "Task failed: Data could not be sent to remote host \"192.168.100.11\". Make sure this host can be reached over ssh: daniel@192.168.100.11: Permission denied (publickey,password).",
+    "unreachable": true
+}
+2026-02-02 17:12:02,706 p=29608 u=daniel n=ansible INFO| prod-server | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-02-02 17:12:49,929 p=29624 u=daniel n=ansible ERROR| [ERROR]: Task failed: Data could not be sent to remote host "192.168.100.11". Make sure this host can be reached over ssh: daniel@192.168.100.11: Permission denied (publickey,password).
+Origin: <adhoc 'ping' task>
+
+{'action': 'ping', 'args': {}, 'timeout': 0, 'async_val': 0, 'poll': 15}
+
+
+2026-02-02 17:12:49,930 p=29624 u=daniel n=ansible INFO| dev-server | UNREACHABLE! => {
+    "changed": false,
+    "msg": "Task failed: Data could not be sent to remote host \"192.168.100.11\". Make sure this host can be reached over ssh: daniel@192.168.100.11: Permission denied (publickey,password).",
+    "unreachable": true
+}
+2026-02-02 17:12:49,983 p=29624 u=daniel n=ansible INFO| prod-server | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-02-02 17:18:22,729 p=29654 u=daniel n=ansible ERROR| [ERROR]: Task failed: Data could not be sent to remote host "192.168.100.11". Make sure this host can be reached over ssh: daniel@192.168.100.11: Permission denied (publickey,password).
+Origin: <adhoc 'ping' task>
+
+{'action': 'ping', 'args': {}, 'timeout': 0, 'async_val': 0, 'poll': 15}
+
+
+2026-02-02 17:18:22,731 p=29654 u=daniel n=ansible INFO| dev-server | UNREACHABLE! => {
+    "changed": false,
+    "msg": "Task failed: Data could not be sent to remote host \"192.168.100.11\". Make sure this host can be reached over ssh: daniel@192.168.100.11: Permission denied (publickey,password).",
+    "unreachable": true
+}
+2026-02-02 17:18:23,364 p=29654 u=daniel n=ansible INFO| prod-server | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-02-02 17:32:05,100 p=29707 u=daniel n=ansible ERROR| [ERROR]: Task failed: Data could not be sent to remote host "192.168.100.11". Make sure this host can be reached over ssh: daniel@192.168.100.11: Permission denied (publickey,password).
+Origin: <adhoc 'ping' task>
+
+{'action': 'ping', 'args': {}, 'timeout': 0, 'async_val': 0, 'poll': 15}
+
+
+2026-02-02 17:32:05,101 p=29707 u=daniel n=ansible INFO| prod-server | UNREACHABLE! => {
+    "changed": false,
+    "msg": "Task failed: Data could not be sent to remote host \"192.168.100.11\". Make sure this host can be reached over ssh: daniel@192.168.100.11: Permission denied (publickey,password).",
+    "unreachable": true
+}
+2026-02-02 17:32:05,872 p=29707 u=daniel n=ansible INFO| dev-server | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-02-02 17:33:45,848 p=29796 u=daniel n=ansible ERROR| [ERROR]: Task failed: Data could not be sent to remote host "192.168.100.11". Make sure this host can be reached over ssh: daniel@192.168.100.11: Permission denied (publickey,password).
+Origin: <adhoc 'ping' task>
+
+{'action': 'ping', 'args': {}, 'timeout': 0, 'async_val': 0, 'poll': 15}
+
+
+2026-02-02 17:33:45,850 p=29796 u=daniel n=ansible INFO| prod-server | UNREACHABLE! => {
+    "changed": false,
+    "msg": "Task failed: Data could not be sent to remote host \"192.168.100.11\". Make sure this host can be reached over ssh: daniel@192.168.100.11: Permission denied (publickey,password).",
+    "unreachable": true
+}
+2026-02-02 17:33:46,366 p=29796 u=daniel n=ansible INFO| dev-server | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-02-02 17:37:10,902 p=29832 u=daniel n=ansible INFO| dev-server | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-02-02 17:37:11,054 p=29832 u=daniel n=ansible INFO| prod-server | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-02-02 17:37:29,777 p=29902 u=daniel n=ansible INFO| dev-server | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-02-02 17:37:29,835 p=29902 u=daniel n=ansible INFO| prod-server | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+2026-02-02 17:44:11,203 p=29933 u=daniel n=ansible ERROR| [ERROR]: Empty playbook, nothing to do: /home/daniel/ansible-lab/playbooks/site.yml
+
+2026-02-02 17:47:13,188 p=29959 u=daniel n=ansible ERROR| [ERROR]: The 'community.general.yaml' callback plugin has been removed. The plugin has been superseded by the option `result_format=yaml` in callback plugin ansible.builtin.default from ansible-core 2.13 onwards. This feature was removed from collection 'community.general' version 12.0.0.
+
+2026-02-02 17:50:13,954 p=29982 u=daniel n=ansible INFO| PLAY [Apply users role to all servers] *************************************************************************************************************************************************
+2026-02-02 17:50:13,972 p=29982 u=daniel n=ansible INFO| TASK [Gathering Facts ] ****************************************************************************************************************************************************************
+2026-02-02 17:50:16,797 p=29982 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 17:50:16,894 p=29982 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 17:50:16,967 p=29982 u=daniel n=ansible INFO| TASK [users : Ensure required groups exist name={{ item.name }}, gid={{ item.gid | default(omit) }}, state=present] ********************************************************************
+2026-02-02 17:50:17,849 p=29982 u=daniel n=ansible INFO| changed: [prod-server] => (item={'name': 'developers', 'gid': 3000})
+2026-02-02 17:50:17,872 p=29982 u=daniel n=ansible INFO| changed: [dev-server] => (item={'name': 'developers', 'gid': 3000})
+2026-02-02 17:50:18,362 p=29982 u=daniel n=ansible INFO| changed: [dev-server] => (item={'name': 'operators', 'gid': 3001})
+2026-02-02 17:50:18,514 p=29982 u=daniel n=ansible INFO| changed: [prod-server] => (item={'name': 'operators', 'gid': 3001})
+2026-02-02 17:50:18,920 p=29982 u=daniel n=ansible INFO| changed: [dev-server] => (item={'name': 'docker', 'gid': 3002})
+2026-02-02 17:50:19,357 p=29982 u=daniel n=ansible INFO| changed: [prod-server] => (item={'name': 'docker', 'gid': 3002})
+2026-02-02 17:50:19,379 p=29982 u=daniel n=ansible INFO| TASK [users : Create user accounts name={{ item.name }}, uid={{ item.uid | default(omit) }}, group={{ item.group | default(item.name) }}, groups={{ item.groups | default([]) }}, shell={{ item.shell | default(default_shell) }}, create_home={{ item.create_home | default(create_home) }}, password={{ item.password | default(default_password) }}, state=present, append={{ item.append | default(true) }}] ***
+2026-02-02 17:50:20,362 p=29982 u=daniel n=ansible INFO| changed: [prod-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 17:50:20,410 p=29982 u=daniel n=ansible INFO| changed: [dev-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 17:50:21,103 p=29982 u=daniel n=ansible INFO| changed: [dev-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 17:50:21,122 p=29982 u=daniel n=ansible INFO| changed: [prod-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 17:50:21,129 p=29982 u=daniel n=ansible INFO| TASK [users : Set up SSH authorized keys user={{ item.name }}, key={{ item.ssh_key }}, state=present] **********************************************************************************
+2026-02-02 17:50:22,143 p=29982 u=daniel n=ansible WARNING| [WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+
+2026-02-02 17:50:22,147 p=29982 u=daniel n=ansible INFO| [DEPRECATION WARNING]: Importing 'to_native' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+
+2026-02-02 17:50:22,147 p=29982 u=daniel n=ansible INFO| changed: [prod-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 17:50:22,287 p=29982 u=daniel n=ansible INFO| changed: [dev-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 17:50:22,753 p=29982 u=daniel n=ansible INFO| changed: [prod-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 17:50:22,793 p=29982 u=daniel n=ansible INFO| changed: [dev-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 17:50:22,814 p=29982 u=daniel n=ansible INFO| TASK [users : Configure sudo access src=sudoers.j2, dest=/etc/sudoers.d/{{ item.name }}, mode=0440, validate=visudo -cf %s] ************************************************************
+2026-02-02 17:50:24,558 p=29982 u=daniel n=ansible INFO| changed: [prod-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 17:50:24,626 p=29982 u=daniel n=ansible INFO| changed: [dev-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 17:50:25,736 p=29982 u=daniel n=ansible INFO| changed: [prod-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 17:50:25,785 p=29982 u=daniel n=ansible INFO| changed: [dev-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 17:50:25,799 p=29982 u=daniel n=ansible INFO| TASK [users : Remove specified users name={{ item }}, state=absent, remove=True] *******************************************************************************************************
+2026-02-02 17:50:25,842 p=29982 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 17:50:25,843 p=29982 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 17:50:25,855 p=29982 u=daniel n=ansible INFO| PLAY RECAP *****************************************************************************************************************************************************************************
+2026-02-02 17:50:25,856 p=29982 u=daniel n=ansible INFO| dev-server                 : ok=5    changed=4    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+2026-02-02 17:50:25,856 p=29982 u=daniel n=ansible INFO| prod-server                : ok=5    changed=4    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+2026-02-02 19:02:28,125 p=30745 u=daniel n=ansible ERROR| [ERROR]: Unable to read source file (/home/daniel/ansible-lab/roles/docker/vars/secrets.yml): [Errno 2] No such file or directory: '/home/daniel/ansible-lab/roles/docker/vars/secrets.yml'
+
+2026-02-02 19:09:13,326 p=30806 u=daniel n=ansible INFO| PLAY [Apply all roles] *****************************************************************************************************************************************************************
+2026-02-02 19:09:13,359 p=30806 u=daniel n=ansible INFO| TASK [Gathering Facts ] ****************************************************************************************************************************************************************
+2026-02-02 19:09:17,012 p=30806 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 19:09:17,103 p=30806 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 19:09:17,110 p=30806 u=daniel n=ansible INFO| TASK [users : Ensure required groups exist name={{ item.name }}, gid={{ item.gid | default(omit) }}, state=present] ********************************************************************
+2026-02-02 19:09:17,839 p=30806 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'developers', 'gid': 3000})
+2026-02-02 19:09:18,006 p=30806 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'developers', 'gid': 3000})
+2026-02-02 19:09:18,343 p=30806 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'operators', 'gid': 3001})
+2026-02-02 19:09:18,495 p=30806 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'operators', 'gid': 3001})
+2026-02-02 19:09:19,228 p=30806 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'docker', 'gid': 3002})
+2026-02-02 19:09:19,265 p=30806 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'docker', 'gid': 3002})
+2026-02-02 19:09:19,290 p=30806 u=daniel n=ansible INFO| TASK [users : Create user accounts name={{ item.name }}, uid={{ item.uid | default(omit) }}, group={{ item.group | default(item.name) }}, groups={{ item.groups | default([]) }}, shell={{ item.shell | default(default_shell) }}, create_home={{ item.create_home | default(create_home) }}, password={{ item.password | default(default_password) }}, state=present, append={{ item.append | default(true) }}] ***
+2026-02-02 19:09:20,065 p=30806 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 19:09:20,087 p=30806 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 19:09:20,593 p=30806 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 19:09:20,628 p=30806 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 19:09:20,637 p=30806 u=daniel n=ansible INFO| TASK [users : Set up SSH authorized keys user={{ item.name }}, key={{ item.ssh_key }}, state=present] **********************************************************************************
+2026-02-02 19:09:21,576 p=30806 u=daniel n=ansible WARNING| [WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+
+2026-02-02 19:09:21,585 p=30806 u=daniel n=ansible INFO| [DEPRECATION WARNING]: Importing 'to_native' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+
+2026-02-02 19:09:21,587 p=30806 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 19:09:21,752 p=30806 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 19:09:22,207 p=30806 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 19:09:22,335 p=30806 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 19:09:22,344 p=30806 u=daniel n=ansible INFO| TASK [users : Configure sudo access src=sudoers.j2, dest=/etc/sudoers.d/{{ item.name }}, mode=0440, validate=visudo -cf %s] ************************************************************
+2026-02-02 19:09:23,663 p=30806 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 19:09:24,042 p=30806 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 19:09:24,837 p=30806 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 19:09:25,146 p=30806 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 19:09:25,154 p=30806 u=daniel n=ansible INFO| TASK [users : Remove specified users name={{ item }}, state=absent, remove=True] *******************************************************************************************************
+2026-02-02 19:09:25,186 p=30806 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 19:09:25,202 p=30806 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 19:09:25,219 p=30806 u=daniel n=ansible INFO| TASK [docker : Include encrypted variables file=secrets.yml] ***************************************************************************************************************************
+2026-02-02 19:09:25,266 p=30806 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 19:09:25,301 p=30806 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 19:09:25,391 p=30806 u=daniel n=ansible INFO| TASK [docker : Install Docker dependencies name=['apt-transport-https', 'ca-certificates', 'curl', 'gnupg', 'lsb-release'], state=present] *********************************************
+2026-02-02 19:09:37,641 p=30806 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:18:9
+
+16       - lsb-release
+17     state: present
+18   when: ansible_os_family == "Debian"
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 19:09:37,642 p=30806 u=daniel n=ansible INFO| changed: [prod-server]
+2026-02-02 19:09:38,422 p=30806 u=daniel n=ansible INFO| changed: [dev-server]
+2026-02-02 19:09:38,455 p=30806 u=daniel n=ansible INFO| TASK [docker : Install Docker dependencies (Fedora) name=['dnf-plugins-core'], state=present] ******************************************************************************************
+2026-02-02 19:09:38,540 p=30806 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:28:9
+
+26       - dnf-plugins-core
+27     state: present
+28   when: ansible_os_family == "RedHat"
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 19:09:38,547 p=30806 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 19:09:38,571 p=30806 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 19:09:38,593 p=30806 u=daniel n=ansible INFO| TASK [docker : Add Docker GPG key (Ubuntu) url=https://download.docker.com/linux/ubuntu/gpg, state=present] ****************************************************************************
+2026-02-02 19:09:43,241 p=30806 u=daniel n=ansible WARNING| [WARNING]: Module remote_tmp /root/.ansible/tmp did not exist and was created with a mode of 0700, this may cause issues when running as another user. To avoid this, create the remote_tmp dir with the correct permissions manually
+
+2026-02-02 19:09:43,241 p=30806 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:37:9
+
+35     url: https://download.docker.com/linux/ubuntu/gpg
+36     state: present
+37   when: ansible_os_family == "Debian"
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 19:09:43,242 p=30806 u=daniel n=ansible INFO| changed: [prod-server]
+2026-02-02 19:09:43,488 p=30806 u=daniel n=ansible INFO| changed: [dev-server]
+2026-02-02 19:09:43,501 p=30806 u=daniel n=ansible INFO| TASK [docker : Add Docker repository (Ubuntu) repo=deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable, state=present] *****************
+2026-02-02 19:10:18,000 p=30806 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:45:9
+
+43     repo: "deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+44     state: present
+45   when: ansible_os_family == "Debian"
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 19:10:18,004 p=30806 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:43:11
+
+41 - name: Add Docker repository (Ubuntu)
+42   ansible.builtin.apt_repository:
+43     repo: "deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+             ^ column 11
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 19:10:18,004 p=30806 u=daniel n=ansible INFO| changed: [prod-server]
+2026-02-02 19:10:19,275 p=30806 u=daniel n=ansible INFO| changed: [dev-server]
+2026-02-02 19:10:19,297 p=30806 u=daniel n=ansible INFO| TASK [docker : Add Docker repository (Fedora) cmd=dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo] ***********************************************
+2026-02-02 19:10:19,358 p=30806 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:52:9
+
+50   ansible.builtin.command:
+51     cmd: dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
+52   when: ansible_os_family == "RedHat"
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 19:10:19,358 p=30806 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 19:10:19,363 p=30806 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 19:10:19,382 p=30806 u=daniel n=ansible INFO| TASK [docker : Install Docker name=['{{ docker_package }}', 'docker-ce-cli', 'containerd.io', 'docker-buildx-plugin'], state=present] **************************************************
+2026-02-02 19:11:48,604 p=30806 u=daniel n=ansible ERROR| [ERROR]: Task failed: Module failed: '/usr/bin/apt-get -y -o "Dpkg::Options::=--force-confdef" -o "Dpkg::Options::=--force-confold" -o DPkg::Lock::Timeout=60       install 'docker-ce=5:29.2.1-1~ubuntu.24.04~noble' 'docker-ce-cli=5:29.2.1-1~ubuntu.24.04~noble' 'containerd.io=2.2.1-1~ubuntu.24.04~noble' 'docker-buildx-plugin=0.31.1-1~ubuntu.24.04~noble'' failed: E: Sub-process /usr/bin/dpkg returned an error code (1)
+
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:57:3
+
+55     - docker
+56
+57 - name: Install Docker
+     ^ column 3
+
+
+2026-02-02 19:11:48,607 p=30806 u=daniel n=ansible INFO| fatal: [prod-server]: FAILED! => {"cache_update_time": 1770059401, "cache_updated": false, "changed": false, "msg": "'/usr/bin/apt-get -y -o \"Dpkg::Options::=--force-confdef\" -o \"Dpkg::Options::=--force-confold\" -o DPkg::Lock::Timeout=60       install 'docker-ce=5:29.2.1-1~ubuntu.24.04~noble' 'docker-ce-cli=5:29.2.1-1~ubuntu.24.04~noble' 'containerd.io=2.2.1-1~ubuntu.24.04~noble' 'docker-buildx-plugin=0.31.1-1~ubuntu.24.04~noble'' failed: E: Sub-process /usr/bin/dpkg returned an error code (1)\n", "rc": 100, "stderr": "E: Sub-process /usr/bin/dpkg returned an error code (1)\n", "stderr_lines": ["E: Sub-process /usr/bin/dpkg returned an error code (1)"], "stdout": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nThe following packages were automatically installed and are no longer required:\n  bridge-utils python3-compose python3-docker python3-dockerpty python3-docopt\n  python3-dotenv python3-texttable python3-websocket ubuntu-fan\nUse 'sudo apt autoremove' to remove them.\nThe following additional packages will be installed:\n  docker-ce-rootless-extras docker-compose-plugin libslirp0 slirp4netns\nSuggested packages:\n  cgroupfs-mount | cgroup-lite docker-model-plugin\nThe following packages will be REMOVED:\n  containerd docker.io runc\nThe following NEW packages will be installed:\n  containerd.io docker-buildx-plugin docker-ce docker-ce-cli\n  docker-ce-rootless-extras docker-compose-plugin libslirp0 slirp4netns\n0 upgraded, 8 newly installed, 3 to remove and 161 not upgraded.\nNeed to get 96.6 MB of archives.\nAfter this operation, 104 MB of additional disk space will be used.\nGet:1 https://download.docker.com/linux/ubuntu noble/stable amd64 containerd.io amd64 2.2.1-1~ubuntu.24.04~noble [23.4 MB]\nGet:2 http://archive.ubuntu.com/ubuntu noble/main amd64 libslirp0 amd64 4.7.0-1ubuntu3 [63.8 kB]\nGet:3 http://archive.ubuntu.com/ubuntu noble/universe amd64 slirp4netns amd64 1.2.1-1build2 [34.9 kB]\nGet:4 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-cli amd64 5:29.2.1-1~ubuntu.24.04~noble [16.3 MB]\nGet:5 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce amd64 5:29.2.1-1~ubuntu.24.04~noble [22.5 MB]\nGet:6 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-buildx-plugin amd64 0.31.1-1~ubuntu.24.04~noble [20.3 MB]\nGet:7 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-rootless-extras amd64 5:29.2.1-1~ubuntu.24.04~noble [6387 kB]\nGet:8 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-compose-plugin amd64 5.0.2-1~ubuntu.24.04~noble [7721 kB]\nFetched 96.6 MB in 60s (1599 kB/s)\n(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 220490 files and directories currently installed.)\r\nRemoving docker.io (28.2.2-0ubuntu1~24.04.1) ...\r\n'/usr/share/docker.io/contrib/nuke-graph-directory.sh' -> '/var/lib/docker/nuke-graph-directory.sh'\r\n\u001b[0;1;38;5;185mStopping 'docker.service', but its triggering units are still active:\u001b[0m\r\r\n\u001b[0;1;38;5;185mdocker.socket\u001b[0m\r\r\nRemoving containerd (1.7.28-0ubuntu1~24.04.1) ...\r\nRemoving runc (1.3.3-0ubuntu1~24.04.3) ...\r\nSelecting previously unselected package containerd.io.\r\n(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 220215 files and directories currently installed.)\r\nPreparing to unpack .../0-containerd.io_2.2.1-1~ubuntu.24.04~noble_amd64.deb ...\r\nUnpacking containerd.io (2.2.1-1~ubuntu.24.04~noble) ...\r\nSelecting previously unselected package docker-ce-cli.\r\nPreparing to unpack .../1-docker-ce-cli_5%3a29.2.1-1~ubuntu.24.04~noble_amd64.deb ...\r\nUnpacking docker-ce-cli (5:29.2.1-1~ubuntu.24.04~noble) ...\r\nSelecting previously unselected package docker-ce.\r\nPreparing to unpack .../2-docker-ce_5%3a29.2.1-1~ubuntu.24.04~noble_amd64.deb ...\r\nUnpacking docker-ce (5:29.2.1-1~ubuntu.24.04~noble) ...\r\nSelecting previously unselected package docker-buildx-plugin.\r\nPreparing to unpack .../3-docker-buildx-plugin_0.31.1-1~ubuntu.24.04~noble_amd64.deb ...\r\nUnpacking docker-buildx-plugin (0.31.1-1~ubuntu.24.04~noble) ...\r\nSelecting previously unselected package docker-ce-rootless-extras.\r\nPreparing to unpack .../4-docker-ce-rootless-extras_5%3a29.2.1-1~ubuntu.24.04~noble_amd64.deb ...\r\nUnpacking docker-ce-rootless-extras (5:29.2.1-1~ubuntu.24.04~noble) ...\r\nSelecting previously unselected package docker-compose-plugin.\r\nPreparing to unpack .../5-docker-compose-plugin_5.0.2-1~ubuntu.24.04~noble_amd64.deb ...\r\nUnpacking docker-compose-plugin (5.0.2-1~ubuntu.24.04~noble) ...\r\ndpkg: error processing archive /tmp/apt-dpkg-install-aGZCKw/5-docker-compose-plugin_5.0.2-1~ubuntu.24.04~noble_amd64.deb (--unpack):\r\n trying to overwrite '/usr/libexec/docker/cli-plugins/docker-compose', which is also in package docker-compose-v2 2.37.1+ds1-0ubuntu2~24.04.1\r\ndpkg-deb: error: paste subprocess was killed by signal (Broken pipe)\r\nSelecting previously unselected package libslirp0:amd64.\r\nPreparing to unpack .../6-libslirp0_4.7.0-1ubuntu3_amd64.deb ...\r\nUnpacking libslirp0:amd64 (4.7.0-1ubuntu3) ...\r\nSelecting previously unselected package slirp4netns.\r\nPreparing to unpack .../7-slirp4netns_1.2.1-1build2_amd64.deb ...\r\nUnpacking slirp4netns (1.2.1-1build2) ...\r\nErrors were encountered while processing:\r\n /tmp/apt-dpkg-install-aGZCKw/5-docker-compose-plugin_5.0.2-1~ubuntu.24.04~noble_amd64.deb\r\n", "stdout_lines": ["Reading package lists...", "Building dependency tree...", "Reading state information...", "The following packages were automatically installed and are no longer required:", "  bridge-utils python3-compose python3-docker python3-dockerpty python3-docopt", "  python3-dotenv python3-texttable python3-websocket ubuntu-fan", "Use 'sudo apt autoremove' to remove them.", "The following additional packages will be installed:", "  docker-ce-rootless-extras docker-compose-plugin libslirp0 slirp4netns", "Suggested packages:", "  cgroupfs-mount | cgroup-lite docker-model-plugin", "The following packages will be REMOVED:", "  containerd docker.io runc", "The following NEW packages will be installed:", "  containerd.io docker-buildx-plugin docker-ce docker-ce-cli", "  docker-ce-rootless-extras docker-compose-plugin libslirp0 slirp4netns", "0 upgraded, 8 newly installed, 3 to remove and 161 not upgraded.", "Need to get 96.6 MB of archives.", "After this operation, 104 MB of additional disk space will be used.", "Get:1 https://download.docker.com/linux/ubuntu noble/stable amd64 containerd.io amd64 2.2.1-1~ubuntu.24.04~noble [23.4 MB]", "Get:2 http://archive.ubuntu.com/ubuntu noble/main amd64 libslirp0 amd64 4.7.0-1ubuntu3 [63.8 kB]", "Get:3 http://archive.ubuntu.com/ubuntu noble/universe amd64 slirp4netns amd64 1.2.1-1build2 [34.9 kB]", "Get:4 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-cli amd64 5:29.2.1-1~ubuntu.24.04~noble [16.3 MB]", "Get:5 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce amd64 5:29.2.1-1~ubuntu.24.04~noble [22.5 MB]", "Get:6 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-buildx-plugin amd64 0.31.1-1~ubuntu.24.04~noble [20.3 MB]", "Get:7 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-rootless-extras amd64 5:29.2.1-1~ubuntu.24.04~noble [6387 kB]", "Get:8 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-compose-plugin amd64 5.0.2-1~ubuntu.24.04~noble [7721 kB]", "Fetched 96.6 MB in 60s (1599 kB/s)", "(Reading database ... ", "(Reading database ... 5%", "(Reading database ... 10%", "(Reading database ... 15%", "(Reading database ... 20%", "(Reading database ... 25%", "(Reading database ... 30%", "(Reading database ... 35%", "(Reading database ... 40%", "(Reading database ... 45%", "(Reading database ... 50%", "(Reading database ... 55%", "(Reading database ... 60%", "(Reading database ... 65%", "(Reading database ... 70%", "(Reading database ... 75%", "(Reading database ... 80%", "(Reading database ... 85%", "(Reading database ... 90%", "(Reading database ... 95%", "(Reading database ... 100%", "(Reading database ... 220490 files and directories currently installed.)", "Removing docker.io (28.2.2-0ubuntu1~24.04.1) ...", "'/usr/share/docker.io/contrib/nuke-graph-directory.sh' -> '/var/lib/docker/nuke-graph-directory.sh'", "\u001b[0;1;38;5;185mStopping 'docker.service', but its triggering units are still active:\u001b[0m", "", "\u001b[0;1;38;5;185mdocker.socket\u001b[0m", "", "Removing containerd (1.7.28-0ubuntu1~24.04.1) ...", "Removing runc (1.3.3-0ubuntu1~24.04.3) ...", "Selecting previously unselected package containerd.io.", "(Reading database ... ", "(Reading database ... 5%", "(Reading database ... 10%", "(Reading database ... 15%", "(Reading database ... 20%", "(Reading database ... 25%", "(Reading database ... 30%", "(Reading database ... 35%", "(Reading database ... 40%", "(Reading database ... 45%", "(Reading database ... 50%", "(Reading database ... 55%", "(Reading database ... 60%", "(Reading database ... 65%", "(Reading database ... 70%", "(Reading database ... 75%", "(Reading database ... 80%", "(Reading database ... 85%", "(Reading database ... 90%", "(Reading database ... 95%", "(Reading database ... 100%", "(Reading database ... 220215 files and directories currently installed.)", "Preparing to unpack .../0-containerd.io_2.2.1-1~ubuntu.24.04~noble_amd64.deb ...", "Unpacking containerd.io (2.2.1-1~ubuntu.24.04~noble) ...", "Selecting previously unselected package docker-ce-cli.", "Preparing to unpack .../1-docker-ce-cli_5%3a29.2.1-1~ubuntu.24.04~noble_amd64.deb ...", "Unpacking docker-ce-cli (5:29.2.1-1~ubuntu.24.04~noble) ...", "Selecting previously unselected package docker-ce.", "Preparing to unpack .../2-docker-ce_5%3a29.2.1-1~ubuntu.24.04~noble_amd64.deb ...", "Unpacking docker-ce (5:29.2.1-1~ubuntu.24.04~noble) ...", "Selecting previously unselected package docker-buildx-plugin.", "Preparing to unpack .../3-docker-buildx-plugin_0.31.1-1~ubuntu.24.04~noble_amd64.deb ...", "Unpacking docker-buildx-plugin (0.31.1-1~ubuntu.24.04~noble) ...", "Selecting previously unselected package docker-ce-rootless-extras.", "Preparing to unpack .../4-docker-ce-rootless-extras_5%3a29.2.1-1~ubuntu.24.04~noble_amd64.deb ...", "Unpacking docker-ce-rootless-extras (5:29.2.1-1~ubuntu.24.04~noble) ...", "Selecting previously unselected package docker-compose-plugin.", "Preparing to unpack .../5-docker-compose-plugin_5.0.2-1~ubuntu.24.04~noble_amd64.deb ...", "Unpacking docker-compose-plugin (5.0.2-1~ubuntu.24.04~noble) ...", "dpkg: error processing archive /tmp/apt-dpkg-install-aGZCKw/5-docker-compose-plugin_5.0.2-1~ubuntu.24.04~noble_amd64.deb (--unpack):", " trying to overwrite '/usr/libexec/docker/cli-plugins/docker-compose', which is also in package docker-compose-v2 2.37.1+ds1-0ubuntu2~24.04.1", "dpkg-deb: error: paste subprocess was killed by signal (Broken pipe)", "Selecting previously unselected package libslirp0:amd64.", "Preparing to unpack .../6-libslirp0_4.7.0-1ubuntu3_amd64.deb ...", "Unpacking libslirp0:amd64 (4.7.0-1ubuntu3) ...", "Selecting previously unselected package slirp4netns.", "Preparing to unpack .../7-slirp4netns_1.2.1-1build2_amd64.deb ...", "Unpacking slirp4netns (1.2.1-1build2) ...", "Errors were encountered while processing:", " /tmp/apt-dpkg-install-aGZCKw/5-docker-compose-plugin_5.0.2-1~ubuntu.24.04~noble_amd64.deb"]}
+2026-02-02 19:11:51,298 p=30806 u=daniel n=ansible INFO| fatal: [dev-server]: FAILED! => {"cache_update_time": 1770059439, "cache_updated": false, "changed": false, "msg": "'/usr/bin/apt-get -y -o \"Dpkg::Options::=--force-confdef\" -o \"Dpkg::Options::=--force-confold\" -o DPkg::Lock::Timeout=60       install 'docker-ce=5:29.2.1-1~ubuntu.24.04~noble' 'docker-ce-cli=5:29.2.1-1~ubuntu.24.04~noble' 'containerd.io=2.2.1-1~ubuntu.24.04~noble' 'docker-buildx-plugin=0.31.1-1~ubuntu.24.04~noble'' failed: E: Sub-process /usr/bin/dpkg returned an error code (1)\n", "rc": 100, "stderr": "E: Sub-process /usr/bin/dpkg returned an error code (1)\n", "stderr_lines": ["E: Sub-process /usr/bin/dpkg returned an error code (1)"], "stdout": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nThe following packages were automatically installed and are no longer required:\n  bridge-utils python3-compose python3-docker python3-dockerpty python3-docopt\n  python3-dotenv python3-packaging python3-texttable python3-websocket\n  ubuntu-fan\nUse 'sudo apt autoremove' to remove them.\nThe following additional packages will be installed:\n  docker-ce-rootless-extras docker-compose-plugin libslirp0 slirp4netns\nSuggested packages:\n  cgroupfs-mount | cgroup-lite docker-model-plugin\nThe following packages will be REMOVED:\n  containerd docker.io runc\nThe following NEW packages will be installed:\n  containerd.io docker-buildx-plugin docker-ce docker-ce-cli\n  docker-ce-rootless-extras docker-compose-plugin libslirp0 slirp4netns\n0 upgraded, 8 newly installed, 3 to remove and 248 not upgraded.\nNeed to get 96.6 MB of archives.\nAfter this operation, 104 MB of additional disk space will be used.\nGet:1 https://download.docker.com/linux/ubuntu noble/stable amd64 containerd.io amd64 2.2.1-1~ubuntu.24.04~noble [23.4 MB]\nGet:2 http://archive.ubuntu.com/ubuntu noble/main amd64 libslirp0 amd64 4.7.0-1ubuntu3 [63.8 kB]\nGet:3 http://archive.ubuntu.com/ubuntu noble/universe amd64 slirp4netns amd64 1.2.1-1build2 [34.9 kB]\nGet:4 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-cli amd64 5:29.2.1-1~ubuntu.24.04~noble [16.3 MB]\nGet:5 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce amd64 5:29.2.1-1~ubuntu.24.04~noble [22.5 MB]\nGet:6 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-buildx-plugin amd64 0.31.1-1~ubuntu.24.04~noble [20.3 MB]\nGet:7 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-rootless-extras amd64 5:29.2.1-1~ubuntu.24.04~noble [6387 kB]\nGet:8 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-compose-plugin amd64 5.0.2-1~ubuntu.24.04~noble [7721 kB]\nFetched 96.6 MB in 60s (1601 kB/s)\n(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 194390 files and directories currently installed.)\r\nRemoving docker.io (28.2.2-0ubuntu1~24.04.1) ...\r\n'/usr/share/docker.io/contrib/nuke-graph-directory.sh' -> '/var/lib/docker/nuke-graph-directory.sh'\r\n\u001b[0;1;38;5;185mStopping 'docker.service', but its triggering units are still active:\u001b[0m\r\r\n\u001b[0;1;38;5;185mdocker.socket\u001b[0m\r\r\nRemoving containerd (1.7.28-0ubuntu1~24.04.1) ...\r\nRemoving runc (1.3.3-0ubuntu1~24.04.3) ...\r\nSelecting previously unselected package containerd.io.\r\n(Reading database ... \r(Reading database ... 5%\r(Reading database ... 10%\r(Reading database ... 15%\r(Reading database ... 20%\r(Reading database ... 25%\r(Reading database ... 30%\r(Reading database ... 35%\r(Reading database ... 40%\r(Reading database ... 45%\r(Reading database ... 50%\r(Reading database ... 55%\r(Reading database ... 60%\r(Reading database ... 65%\r(Reading database ... 70%\r(Reading database ... 75%\r(Reading database ... 80%\r(Reading database ... 85%\r(Reading database ... 90%\r(Reading database ... 95%\r(Reading database ... 100%\r(Reading database ... 194115 files and directories currently installed.)\r\nPreparing to unpack .../0-containerd.io_2.2.1-1~ubuntu.24.04~noble_amd64.deb ...\r\nUnpacking containerd.io (2.2.1-1~ubuntu.24.04~noble) ...\r\nSelecting previously unselected package docker-ce-cli.\r\nPreparing to unpack .../1-docker-ce-cli_5%3a29.2.1-1~ubuntu.24.04~noble_amd64.deb ...\r\nUnpacking docker-ce-cli (5:29.2.1-1~ubuntu.24.04~noble) ...\r\nSelecting previously unselected package docker-ce.\r\nPreparing to unpack .../2-docker-ce_5%3a29.2.1-1~ubuntu.24.04~noble_amd64.deb ...\r\nUnpacking docker-ce (5:29.2.1-1~ubuntu.24.04~noble) ...\r\nSelecting previously unselected package docker-buildx-plugin.\r\nPreparing to unpack .../3-docker-buildx-plugin_0.31.1-1~ubuntu.24.04~noble_amd64.deb ...\r\nUnpacking docker-buildx-plugin (0.31.1-1~ubuntu.24.04~noble) ...\r\nSelecting previously unselected package docker-ce-rootless-extras.\r\nPreparing to unpack .../4-docker-ce-rootless-extras_5%3a29.2.1-1~ubuntu.24.04~noble_amd64.deb ...\r\nUnpacking docker-ce-rootless-extras (5:29.2.1-1~ubuntu.24.04~noble) ...\r\nSelecting previously unselected package docker-compose-plugin.\r\nPreparing to unpack .../5-docker-compose-plugin_5.0.2-1~ubuntu.24.04~noble_amd64.deb ...\r\nUnpacking docker-compose-plugin (5.0.2-1~ubuntu.24.04~noble) ...\r\ndpkg: error processing archive /tmp/apt-dpkg-install-FZQWGk/5-docker-compose-plugin_5.0.2-1~ubuntu.24.04~noble_amd64.deb (--unpack):\r\n trying to overwrite '/usr/libexec/docker/cli-plugins/docker-compose', which is also in package docker-compose-v2 2.37.1+ds1-0ubuntu2~24.04.1\r\ndpkg-deb: error: paste subprocess was killed by signal (Broken pipe)\r\nSelecting previously unselected package libslirp0:amd64.\r\nPreparing to unpack .../6-libslirp0_4.7.0-1ubuntu3_amd64.deb ...\r\nUnpacking libslirp0:amd64 (4.7.0-1ubuntu3) ...\r\nSelecting previously unselected package slirp4netns.\r\nPreparing to unpack .../7-slirp4netns_1.2.1-1build2_amd64.deb ...\r\nUnpacking slirp4netns (1.2.1-1build2) ...\r\nErrors were encountered while processing:\r\n /tmp/apt-dpkg-install-FZQWGk/5-docker-compose-plugin_5.0.2-1~ubuntu.24.04~noble_amd64.deb\r\n", "stdout_lines": ["Reading package lists...", "Building dependency tree...", "Reading state information...", "The following packages were automatically installed and are no longer required:", "  bridge-utils python3-compose python3-docker python3-dockerpty python3-docopt", "  python3-dotenv python3-packaging python3-texttable python3-websocket", "  ubuntu-fan", "Use 'sudo apt autoremove' to remove them.", "The following additional packages will be installed:", "  docker-ce-rootless-extras docker-compose-plugin libslirp0 slirp4netns", "Suggested packages:", "  cgroupfs-mount | cgroup-lite docker-model-plugin", "The following packages will be REMOVED:", "  containerd docker.io runc", "The following NEW packages will be installed:", "  containerd.io docker-buildx-plugin docker-ce docker-ce-cli", "  docker-ce-rootless-extras docker-compose-plugin libslirp0 slirp4netns", "0 upgraded, 8 newly installed, 3 to remove and 248 not upgraded.", "Need to get 96.6 MB of archives.", "After this operation, 104 MB of additional disk space will be used.", "Get:1 https://download.docker.com/linux/ubuntu noble/stable amd64 containerd.io amd64 2.2.1-1~ubuntu.24.04~noble [23.4 MB]", "Get:2 http://archive.ubuntu.com/ubuntu noble/main amd64 libslirp0 amd64 4.7.0-1ubuntu3 [63.8 kB]", "Get:3 http://archive.ubuntu.com/ubuntu noble/universe amd64 slirp4netns amd64 1.2.1-1build2 [34.9 kB]", "Get:4 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-cli amd64 5:29.2.1-1~ubuntu.24.04~noble [16.3 MB]", "Get:5 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce amd64 5:29.2.1-1~ubuntu.24.04~noble [22.5 MB]", "Get:6 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-buildx-plugin amd64 0.31.1-1~ubuntu.24.04~noble [20.3 MB]", "Get:7 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-ce-rootless-extras amd64 5:29.2.1-1~ubuntu.24.04~noble [6387 kB]", "Get:8 https://download.docker.com/linux/ubuntu noble/stable amd64 docker-compose-plugin amd64 5.0.2-1~ubuntu.24.04~noble [7721 kB]", "Fetched 96.6 MB in 60s (1601 kB/s)", "(Reading database ... ", "(Reading database ... 5%", "(Reading database ... 10%", "(Reading database ... 15%", "(Reading database ... 20%", "(Reading database ... 25%", "(Reading database ... 30%", "(Reading database ... 35%", "(Reading database ... 40%", "(Reading database ... 45%", "(Reading database ... 50%", "(Reading database ... 55%", "(Reading database ... 60%", "(Reading database ... 65%", "(Reading database ... 70%", "(Reading database ... 75%", "(Reading database ... 80%", "(Reading database ... 85%", "(Reading database ... 90%", "(Reading database ... 95%", "(Reading database ... 100%", "(Reading database ... 194390 files and directories currently installed.)", "Removing docker.io (28.2.2-0ubuntu1~24.04.1) ...", "'/usr/share/docker.io/contrib/nuke-graph-directory.sh' -> '/var/lib/docker/nuke-graph-directory.sh'", "\u001b[0;1;38;5;185mStopping 'docker.service', but its triggering units are still active:\u001b[0m", "", "\u001b[0;1;38;5;185mdocker.socket\u001b[0m", "", "Removing containerd (1.7.28-0ubuntu1~24.04.1) ...", "Removing runc (1.3.3-0ubuntu1~24.04.3) ...", "Selecting previously unselected package containerd.io.", "(Reading database ... ", "(Reading database ... 5%", "(Reading database ... 10%", "(Reading database ... 15%", "(Reading database ... 20%", "(Reading database ... 25%", "(Reading database ... 30%", "(Reading database ... 35%", "(Reading database ... 40%", "(Reading database ... 45%", "(Reading database ... 50%", "(Reading database ... 55%", "(Reading database ... 60%", "(Reading database ... 65%", "(Reading database ... 70%", "(Reading database ... 75%", "(Reading database ... 80%", "(Reading database ... 85%", "(Reading database ... 90%", "(Reading database ... 95%", "(Reading database ... 100%", "(Reading database ... 194115 files and directories currently installed.)", "Preparing to unpack .../0-containerd.io_2.2.1-1~ubuntu.24.04~noble_amd64.deb ...", "Unpacking containerd.io (2.2.1-1~ubuntu.24.04~noble) ...", "Selecting previously unselected package docker-ce-cli.", "Preparing to unpack .../1-docker-ce-cli_5%3a29.2.1-1~ubuntu.24.04~noble_amd64.deb ...", "Unpacking docker-ce-cli (5:29.2.1-1~ubuntu.24.04~noble) ...", "Selecting previously unselected package docker-ce.", "Preparing to unpack .../2-docker-ce_5%3a29.2.1-1~ubuntu.24.04~noble_amd64.deb ...", "Unpacking docker-ce (5:29.2.1-1~ubuntu.24.04~noble) ...", "Selecting previously unselected package docker-buildx-plugin.", "Preparing to unpack .../3-docker-buildx-plugin_0.31.1-1~ubuntu.24.04~noble_amd64.deb ...", "Unpacking docker-buildx-plugin (0.31.1-1~ubuntu.24.04~noble) ...", "Selecting previously unselected package docker-ce-rootless-extras.", "Preparing to unpack .../4-docker-ce-rootless-extras_5%3a29.2.1-1~ubuntu.24.04~noble_amd64.deb ...", "Unpacking docker-ce-rootless-extras (5:29.2.1-1~ubuntu.24.04~noble) ...", "Selecting previously unselected package docker-compose-plugin.", "Preparing to unpack .../5-docker-compose-plugin_5.0.2-1~ubuntu.24.04~noble_amd64.deb ...", "Unpacking docker-compose-plugin (5.0.2-1~ubuntu.24.04~noble) ...", "dpkg: error processing archive /tmp/apt-dpkg-install-FZQWGk/5-docker-compose-plugin_5.0.2-1~ubuntu.24.04~noble_amd64.deb (--unpack):", " trying to overwrite '/usr/libexec/docker/cli-plugins/docker-compose', which is also in package docker-compose-v2 2.37.1+ds1-0ubuntu2~24.04.1", "dpkg-deb: error: paste subprocess was killed by signal (Broken pipe)", "Selecting previously unselected package libslirp0:amd64.", "Preparing to unpack .../6-libslirp0_4.7.0-1ubuntu3_amd64.deb ...", "Unpacking libslirp0:amd64 (4.7.0-1ubuntu3) ...", "Selecting previously unselected package slirp4netns.", "Preparing to unpack .../7-slirp4netns_1.2.1-1build2_amd64.deb ...", "Unpacking slirp4netns (1.2.1-1build2) ...", "Errors were encountered while processing:", " /tmp/apt-dpkg-install-FZQWGk/5-docker-compose-plugin_5.0.2-1~ubuntu.24.04~noble_amd64.deb"]}
+2026-02-02 19:11:51,301 p=30806 u=daniel n=ansible INFO| PLAY RECAP *****************************************************************************************************************************************************************************
+2026-02-02 19:11:51,302 p=30806 u=daniel n=ansible INFO| dev-server                 : ok=9    changed=3    unreachable=0    failed=1    skipped=3    rescued=0    ignored=0   
+2026-02-02 19:11:51,302 p=30806 u=daniel n=ansible INFO| prod-server                : ok=9    changed=3    unreachable=0    failed=1    skipped=3    rescued=0    ignored=0   
+2026-02-02 19:19:25,975 p=34067 u=daniel n=ansible INFO| PLAY [Apply all roles] *****************************************************************************************************************************************************************
+2026-02-02 19:19:26,078 p=34067 u=daniel n=ansible INFO| TASK [Gathering Facts ] ****************************************************************************************************************************************************************
+2026-02-02 19:19:30,884 p=34067 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 19:19:33,628 p=34067 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 19:19:33,634 p=34067 u=daniel n=ansible INFO| TASK [users : Ensure required groups exist name={{ item.name }}, gid={{ item.gid | default(omit) }}, state=present] ********************************************************************
+2026-02-02 19:19:34,297 p=34067 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'developers', 'gid': 3000})
+2026-02-02 19:19:34,503 p=34067 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'developers', 'gid': 3000})
+2026-02-02 19:19:35,032 p=34067 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'operators', 'gid': 3001})
+2026-02-02 19:19:35,433 p=34067 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'operators', 'gid': 3001})
+2026-02-02 19:19:35,665 p=34067 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'docker', 'gid': 3002})
+2026-02-02 19:19:35,968 p=34067 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'docker', 'gid': 3002})
+2026-02-02 19:19:35,981 p=34067 u=daniel n=ansible INFO| TASK [users : Create user accounts name={{ item.name }}, uid={{ item.uid | default(omit) }}, group={{ item.group | default(item.name) }}, groups={{ item.groups | default([]) }}, shell={{ item.shell | default(default_shell) }}, create_home={{ item.create_home | default(create_home) }}, password={{ item.password | default(default_password) }}, state=present, append={{ item.append | default(true) }}] ***
+2026-02-02 19:19:36,975 p=34067 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 19:19:38,107 p=34067 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 19:19:38,259 p=34067 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 19:19:38,733 p=34067 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 19:19:38,750 p=34067 u=daniel n=ansible INFO| TASK [users : Set up SSH authorized keys user={{ item.name }}, key={{ item.ssh_key }}, state=present] **********************************************************************************
+2026-02-02 19:19:40,215 p=34067 u=daniel n=ansible WARNING| [WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+
+2026-02-02 19:19:40,216 p=34067 u=daniel n=ansible INFO| [DEPRECATION WARNING]: Importing 'to_native' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+
+2026-02-02 19:19:40,216 p=34067 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 19:19:40,422 p=34067 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 19:19:40,926 p=34067 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 19:19:41,403 p=34067 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 19:19:41,425 p=34067 u=daniel n=ansible INFO| TASK [users : Configure sudo access src=sudoers.j2, dest=/etc/sudoers.d/{{ item.name }}, mode=0440, validate=visudo -cf %s] ************************************************************
+2026-02-02 19:19:43,133 p=34067 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 19:19:44,486 p=34067 u=daniel n=ansible INFO| ok: [prod-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 19:19:45,453 p=34067 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'devuser', 'uid': 2000, 'group': 'developers', 'groups': ['developers', 'docker'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': False, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation'})
+2026-02-02 19:19:50,397 p=34067 u=daniel n=ansible INFO| ok: [dev-server] => (item={'name': 'opsuser', 'uid': 2001, 'group': 'operators', 'groups': ['operators'], 'shell': '/bin/bash', 'sudo': True, 'sudo_nopasswd': True, 'ssh_key': 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation'})
+2026-02-02 19:19:50,408 p=34067 u=daniel n=ansible INFO| TASK [users : Remove specified users name={{ item }}, state=absent, remove=True] *******************************************************************************************************
+2026-02-02 19:19:50,435 p=34067 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 19:19:50,486 p=34067 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 19:19:50,510 p=34067 u=daniel n=ansible INFO| TASK [docker : Include encrypted variables file=secrets.yml] ***************************************************************************************************************************
+2026-02-02 19:19:50,588 p=34067 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 19:19:50,589 p=34067 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 19:19:50,722 p=34067 u=daniel n=ansible INFO| TASK [docker : Install Docker dependencies name=['apt-transport-https', 'ca-certificates', 'curl', 'gnupg', 'lsb-release'], state=present] *********************************************
+2026-02-02 19:19:52,911 p=34067 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:18:9
+
+16       - lsb-release
+17     state: present
+18   when: ansible_os_family == "Debian"
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 19:19:52,912 p=34067 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 19:19:53,414 p=34067 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 19:19:53,423 p=34067 u=daniel n=ansible INFO| TASK [docker : Install Docker dependencies (Fedora) name=['dnf-plugins-core'], state=present] ******************************************************************************************
+2026-02-02 19:19:53,520 p=34067 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:28:9
+
+26       - dnf-plugins-core
+27     state: present
+28   when: ansible_os_family == "RedHat"
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 19:19:53,520 p=34067 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 19:19:53,526 p=34067 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 19:19:53,544 p=34067 u=daniel n=ansible INFO| TASK [docker : Add Docker GPG key (Ubuntu) url=https://download.docker.com/linux/ubuntu/gpg, state=present] ****************************************************************************
+2026-02-02 19:19:56,856 p=34067 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:37:9
+
+35     url: https://download.docker.com/linux/ubuntu/gpg
+36     state: present
+37   when: ansible_os_family == "Debian"
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 19:19:56,858 p=34067 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 19:19:57,412 p=34067 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 19:19:57,425 p=34067 u=daniel n=ansible INFO| TASK [docker : Add Docker repository (Ubuntu) repo=deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable, state=present] *****************
+2026-02-02 19:19:58,156 p=34067 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:45:9
+
+43     repo: "deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+44     state: present
+45   when: ansible_os_family == "Debian"
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 19:19:58,159 p=34067 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:43:11
+
+41 - name: Add Docker repository (Ubuntu)
+42   ansible.builtin.apt_repository:
+43     repo: "deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+             ^ column 11
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 19:19:58,159 p=34067 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 19:19:59,156 p=34067 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 19:19:59,171 p=34067 u=daniel n=ansible INFO| TASK [docker : Add Docker repository (Fedora) cmd=dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo] ***********************************************
+2026-02-02 19:19:59,223 p=34067 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/docker/tasks/main.yml:52:9
+
+50   ansible.builtin.command:
+51     cmd: dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
+52   when: ansible_os_family == "RedHat"
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 19:19:59,224 p=34067 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 19:19:59,262 p=34067 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 19:19:59,275 p=34067 u=daniel n=ansible INFO| TASK [docker : Install Docker name=['{{ docker_package }}', 'docker-ce-cli', 'containerd.io', 'docker-buildx-plugin'], state=present] **************************************************
+2026-02-02 19:20:01,065 p=34067 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 19:20:01,511 p=34067 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 19:20:01,526 p=34067 u=daniel n=ansible INFO| TASK [docker : Ensure Docker config directory exists path=/etc/docker, state=directory, mode=0755] *************************************************************************************
+2026-02-02 19:20:02,114 p=34067 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 19:20:02,185 p=34067 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 19:20:02,203 p=34067 u=daniel n=ansible INFO| TASK [docker : Configure Docker daemon content={{ docker_daemon_config | to_nice_json }}, dest=/etc/docker/daemon.json, mode=0644] *****************************************************
+2026-02-02 19:20:03,987 p=34067 u=daniel n=ansible INFO| changed: [prod-server]
+2026-02-02 19:20:05,415 p=34067 u=daniel n=ansible INFO| changed: [dev-server]
+2026-02-02 19:20:05,435 p=34067 u=daniel n=ansible INFO| TASK [docker : Ensure Docker service is started and enabled name=docker, state=started, enabled=True] **********************************************************************************
+2026-02-02 19:20:11,798 p=34067 u=daniel n=ansible INFO| changed: [prod-server]
+2026-02-02 19:20:30,735 p=34067 u=daniel n=ansible INFO| changed: [dev-server]
+2026-02-02 19:20:30,740 p=34067 u=daniel n=ansible INFO| TASK [docker : Add users to docker group name={{ item }}, groups=docker, append=True] **************************************************************************************************
+2026-02-02 19:20:31,503 p=34067 u=daniel n=ansible INFO| ok: [dev-server] => (item=devuser)
+2026-02-02 19:20:31,712 p=34067 u=daniel n=ansible INFO| ok: [prod-server] => (item=devuser)
+2026-02-02 19:20:32,251 p=34067 u=daniel n=ansible INFO| changed: [dev-server] => (item=opsuser)
+2026-02-02 19:20:32,411 p=34067 u=daniel n=ansible INFO| changed: [prod-server] => (item=opsuser)
+2026-02-02 19:20:32,426 p=34067 u=daniel n=ansible INFO| TASK [docker : Install Docker Compose url=https://github.com/docker/compose/releases/download/v{{ docker_compose_version }}/docker-compose-linux-x86_64, dest=/usr/local/bin/docker-compose, mode=0755] ***
+2026-02-02 19:21:49,000 p=34067 u=daniel n=ansible INFO| changed: [prod-server]
+2026-02-02 19:22:00,239 p=34067 u=daniel n=ansible INFO| changed: [dev-server]
+2026-02-02 19:22:00,250 p=34067 u=daniel n=ansible INFO| TASK [docker : Log in to Docker registry] **********************************************************************************************************************************************
+2026-02-02 19:22:00,341 p=34067 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 19:22:00,343 p=34067 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 19:22:00,351 p=34067 u=daniel n=ansible INFO| TASK [docker : Deploy Docker containers name={{ item.name }}, image={{ item.image }}, state={{ item.state | default('started') }}, ports={{ item.ports | default([]) }}, volumes={{ item.volumes | default([]) }}, env={{ item.env | default({}) }}, restart_policy={{ item.restart_policy | default('unless-stopped') }}, networks={{ item.networks | default([]) }}] ***
+2026-02-02 19:22:53,001 p=34067 u=daniel n=ansible INFO| changed: [prod-server] => (item={'name': 'nginx-web', 'image': 'nginx:latest', 'state': 'started', 'ports': ['8080:80'], 'volumes': ['/var/www/html:/usr/share/nginx/html:ro']})
+2026-02-02 19:22:56,273 p=34067 u=daniel n=ansible INFO| changed: [dev-server] => (item={'name': 'nginx-web', 'image': 'nginx:latest', 'state': 'started', 'ports': ['8080:80'], 'volumes': ['/var/www/html:/usr/share/nginx/html:ro']})
+2026-02-02 19:23:24,688 p=34067 u=daniel n=ansible INFO| changed: [dev-server] => (item={'name': 'redis-cache', 'image': 'redis:alpine', 'state': 'started', 'ports': ['6379:6379']})
+2026-02-02 19:23:25,040 p=34067 u=daniel n=ansible INFO| changed: [prod-server] => (item={'name': 'redis-cache', 'image': 'redis:alpine', 'state': 'started', 'ports': ['6379:6379']})
+2026-02-02 19:23:25,112 p=34067 u=daniel n=ansible INFO| RUNNING HANDLER [docker : Restart Docker name=docker, state=restarted] *****************************************************************************************************************
+2026-02-02 19:23:33,957 p=34067 u=daniel n=ansible INFO| changed: [dev-server]
+2026-02-02 19:23:34,376 p=34067 u=daniel n=ansible INFO| changed: [prod-server]
+2026-02-02 19:23:34,379 p=34067 u=daniel n=ansible INFO| PLAY RECAP *****************************************************************************************************************************************************************************
+2026-02-02 19:23:34,379 p=34067 u=daniel n=ansible INFO| dev-server                 : ok=17   changed=6    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+2026-02-02 19:23:34,379 p=34067 u=daniel n=ansible INFO| prod-server                : ok=17   changed=6    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+2026-02-02 20:11:14,667 p=38682 u=daniel n=ansible ERROR| [ERROR]: the playbook: site.yml could not be found
+
+2026-02-02 20:12:22,599 p=38708 u=daniel n=ansible ERROR| [ERROR]: the playbook: site.yml could not be found
+
+2026-02-02 20:13:12,343 p=38714 u=daniel n=ansible INFO| PLAY [Configure all servers] ***********************************************************************************************************************************************************
+2026-02-02 20:13:12,406 p=38714 u=daniel n=ansible INFO| TASK [Gathering Facts ] ****************************************************************************************************************************************************************
+2026-02-02 20:13:15,841 p=38714 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:13:15,944 p=38714 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:13:15,957 p=38714 u=daniel n=ansible INFO| TASK [Update apt cache (Debian) update_cache=True, cache_valid_time=3600] **************************************************************************************************************
+2026-02-02 20:13:17,474 p=38714 u=daniel n=ansible WARNING| [WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+
+2026-02-02 20:13:17,475 p=38714 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/playbooks/site.yml:11:13
+
+ 9         update_cache: true
+10         cache_valid_time: 3600
+11       when: ansible_os_family == "Debian"
+               ^ column 13
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:13:17,475 p=38714 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:13:18,142 p=38714 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:13:18,156 p=38714 u=daniel n=ansible INFO| TASK [Update dnf cache (RedHat) update_cache=True] *************************************************************************************************************************************
+2026-02-02 20:13:18,222 p=38714 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/playbooks/site.yml:18:13
+
+16       ansible.builtin.dnf:
+17         update_cache: true
+18       when: ansible_os_family == "RedHat"
+               ^ column 13
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:13:18,223 p=38714 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 20:13:18,252 p=38714 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 20:13:18,289 p=38714 u=daniel n=ansible INFO| TASK [Gather system facts ] ************************************************************************************************************************************************************
+2026-02-02 20:13:19,852 p=38714 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:13:20,129 p=38714 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:13:20,153 p=38714 u=daniel n=ansible INFO| TASK [ntp : Include OS-specific variables _raw_params=main.yml] ************************************************************************************************************************
+2026-02-02 20:13:20,225 p=38714 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:13:20,268 p=38714 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:13:20,476 p=38714 u=daniel n=ansible INFO| TASK [ntp : Install NTP package name={{ _ntp_package }}, state=present] ****************************************************************************************************************
+2026-02-02 20:13:23,222 p=38714 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/ntp/vars/main.yml:3:15
+
+1 ---
+2 # OS-specific variables
+3 _ntp_package: "{{ ntp_package[ansible_os_family] }}"
+                ^ column 15
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:13:23,228 p=38714 u=daniel n=ansible ERROR| [ERROR]: Task failed: Module failed: '/usr/bin/apt-get -y -o "Dpkg::Options::=--force-confdef" -o "Dpkg::Options::=--force-confold" -o DPkg::Lock::Timeout=60       install 'ntp=1:4.2.8p15+dfsg-2~1.2.2+dfsg1-4build2'' failed: E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.
+
+Origin: /home/daniel/ansible-lab/roles/ntp/tasks/main.yml:7:3
+
+5     - ntp
+6
+7 - name: Install NTP package
+    ^ column 3
+
+
+2026-02-02 20:13:23,230 p=38714 u=daniel n=ansible INFO| fatal: [dev-server]: FAILED! => {"cache_update_time": 1770059993, "cache_updated": false, "changed": false, "msg": "'/usr/bin/apt-get -y -o \"Dpkg::Options::=--force-confdef\" -o \"Dpkg::Options::=--force-confold\" -o DPkg::Lock::Timeout=60       install 'ntp=1:4.2.8p15+dfsg-2~1.2.2+dfsg1-4build2'' failed: E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.\n", "rc": 100, "stderr": "E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.\n", "stderr_lines": ["E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages."], "stdout": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n ntpsec : Conflicts: time-daemon\n systemd-timesyncd : Conflicts: time-daemon\n", "stdout_lines": ["Reading package lists...", "Building dependency tree...", "Reading state information...", "Some packages could not be installed. This may mean that you have", "requested an impossible situation or if you are using the unstable", "distribution that some required packages have not yet been created", "or been moved out of Incoming.", "The following information may help to resolve the situation:", "", "The following packages have unmet dependencies:", " ntpsec : Conflicts: time-daemon", " systemd-timesyncd : Conflicts: time-daemon"]}
+2026-02-02 20:13:23,734 p=38714 u=daniel n=ansible INFO| fatal: [prod-server]: FAILED! => {"cache_update_time": 1770059901, "cache_updated": false, "changed": false, "msg": "'/usr/bin/apt-get -y -o \"Dpkg::Options::=--force-confdef\" -o \"Dpkg::Options::=--force-confold\" -o DPkg::Lock::Timeout=60       install 'ntp=1:4.2.8p15+dfsg-2~1.2.2+dfsg1-4build2'' failed: E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.\n", "rc": 100, "stderr": "E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.\n", "stderr_lines": ["E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages."], "stdout": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n ntpsec : Conflicts: time-daemon\n systemd-timesyncd : Conflicts: time-daemon\n", "stdout_lines": ["Reading package lists...", "Building dependency tree...", "Reading state information...", "Some packages could not be installed. This may mean that you have", "requested an impossible situation or if you are using the unstable", "distribution that some required packages have not yet been created", "or been moved out of Incoming.", "The following information may help to resolve the situation:", "", "The following packages have unmet dependencies:", " ntpsec : Conflicts: time-daemon", " systemd-timesyncd : Conflicts: time-daemon"]}
+2026-02-02 20:13:23,736 p=38714 u=daniel n=ansible INFO| PLAY RECAP *****************************************************************************************************************************************************************************
+2026-02-02 20:13:23,736 p=38714 u=daniel n=ansible INFO| dev-server                 : ok=4    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
+2026-02-02 20:13:23,736 p=38714 u=daniel n=ansible INFO| prod-server                : ok=4    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
+2026-02-02 20:18:34,125 p=39076 u=daniel n=ansible INFO| PLAY [Configure all servers] ***********************************************************************************************************************************************************
+2026-02-02 20:18:34,145 p=39076 u=daniel n=ansible INFO| TASK [Gathering Facts ] ****************************************************************************************************************************************************************
+2026-02-02 20:18:36,698 p=39076 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:18:36,959 p=39076 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:18:36,978 p=39076 u=daniel n=ansible INFO| TASK [Update apt cache (Debian) update_cache=True, cache_valid_time=3600] **************************************************************************************************************
+2026-02-02 20:18:38,664 p=39076 u=daniel n=ansible WARNING| [WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+
+2026-02-02 20:18:38,664 p=39076 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/playbooks/site.yml:11:13
+
+ 9         update_cache: true
+10         cache_valid_time: 3600
+11       when: ansible_os_family == "Debian"
+               ^ column 13
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:18:38,665 p=39076 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:18:50,438 p=39076 u=daniel n=ansible INFO| changed: [prod-server]
+2026-02-02 20:18:50,445 p=39076 u=daniel n=ansible INFO| TASK [Update dnf cache (RedHat) update_cache=True] *************************************************************************************************************************************
+2026-02-02 20:18:50,496 p=39076 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/playbooks/site.yml:18:13
+
+16       ansible.builtin.dnf:
+17         update_cache: true
+18       when: ansible_os_family == "RedHat"
+               ^ column 13
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:18:50,497 p=39076 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 20:18:50,506 p=39076 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 20:18:50,512 p=39076 u=daniel n=ansible INFO| TASK [Gather system facts ] ************************************************************************************************************************************************************
+2026-02-02 20:18:52,086 p=39076 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:18:52,570 p=39076 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:18:52,585 p=39076 u=daniel n=ansible INFO| TASK [ntp : Include OS-specific variables _raw_params=main.yml] ************************************************************************************************************************
+2026-02-02 20:18:52,629 p=39076 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:18:52,653 p=39076 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:18:52,766 p=39076 u=daniel n=ansible INFO| TASK [ntp : Install NTP package name={{ _ntp_package }}, state=present] ****************************************************************************************************************
+2026-02-02 20:18:55,425 p=39076 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/ntp/vars/main.yml:3:15
+
+1 ---
+2 # OS-specific variables
+3 _ntp_package: "{{ ntp_package[ansible_os_family] }}"
+                ^ column 15
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:18:55,426 p=39076 u=daniel n=ansible ERROR| [ERROR]: Task failed: Module failed: '/usr/bin/apt-get -y -o "Dpkg::Options::=--force-confdef" -o "Dpkg::Options::=--force-confold" -o DPkg::Lock::Timeout=60       install 'ntp=1:4.2.8p15+dfsg-2~1.2.2+dfsg1-4build2'' failed: E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.
+
+Origin: /home/daniel/ansible-lab/roles/ntp/tasks/main.yml:7:3
+
+5     - ntp
+6
+7 - name: Install NTP package
+    ^ column 3
+
+
+2026-02-02 20:18:55,427 p=39076 u=daniel n=ansible INFO| fatal: [dev-server]: FAILED! => {"cache_update_time": 1770059993, "cache_updated": false, "changed": false, "msg": "'/usr/bin/apt-get -y -o \"Dpkg::Options::=--force-confdef\" -o \"Dpkg::Options::=--force-confold\" -o DPkg::Lock::Timeout=60       install 'ntp=1:4.2.8p15+dfsg-2~1.2.2+dfsg1-4build2'' failed: E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.\n", "rc": 100, "stderr": "E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.\n", "stderr_lines": ["E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages."], "stdout": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n ntpsec : Conflicts: time-daemon\n systemd-timesyncd : Conflicts: time-daemon\n", "stdout_lines": ["Reading package lists...", "Building dependency tree...", "Reading state information...", "Some packages could not be installed. This may mean that you have", "requested an impossible situation or if you are using the unstable", "distribution that some required packages have not yet been created", "or been moved out of Incoming.", "The following information may help to resolve the situation:", "", "The following packages have unmet dependencies:", " ntpsec : Conflicts: time-daemon", " systemd-timesyncd : Conflicts: time-daemon"]}
+2026-02-02 20:18:55,822 p=39076 u=daniel n=ansible INFO| fatal: [prod-server]: FAILED! => {"cache_update_time": 1770063523, "cache_updated": false, "changed": false, "msg": "'/usr/bin/apt-get -y -o \"Dpkg::Options::=--force-confdef\" -o \"Dpkg::Options::=--force-confold\" -o DPkg::Lock::Timeout=60       install 'ntp=1:4.2.8p15+dfsg-2~1.2.2+dfsg1-4build2'' failed: E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.\n", "rc": 100, "stderr": "E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages.\n", "stderr_lines": ["E: Error, pkgProblemResolver::Resolve generated breaks, this may be caused by held packages."], "stdout": "Reading package lists...\nBuilding dependency tree...\nReading state information...\nSome packages could not be installed. This may mean that you have\nrequested an impossible situation or if you are using the unstable\ndistribution that some required packages have not yet been created\nor been moved out of Incoming.\nThe following information may help to resolve the situation:\n\nThe following packages have unmet dependencies:\n ntpsec : Conflicts: time-daemon\n systemd-timesyncd : Conflicts: time-daemon\n", "stdout_lines": ["Reading package lists...", "Building dependency tree...", "Reading state information...", "Some packages could not be installed. This may mean that you have", "requested an impossible situation or if you are using the unstable", "distribution that some required packages have not yet been created", "or been moved out of Incoming.", "The following information may help to resolve the situation:", "", "The following packages have unmet dependencies:", " ntpsec : Conflicts: time-daemon", " systemd-timesyncd : Conflicts: time-daemon"]}
+2026-02-02 20:18:55,826 p=39076 u=daniel n=ansible INFO| PLAY RECAP *****************************************************************************************************************************************************************************
+2026-02-02 20:18:55,826 p=39076 u=daniel n=ansible INFO| dev-server                 : ok=4    changed=0    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
+2026-02-02 20:18:55,826 p=39076 u=daniel n=ansible INFO| prod-server                : ok=4    changed=1    unreachable=0    failed=1    skipped=1    rescued=0    ignored=0   
+2026-02-02 20:36:34,950 p=39933 u=daniel n=ansible INFO| PLAY [Configure all servers] ***********************************************************************************************************************************************************
+2026-02-02 20:36:35,012 p=39933 u=daniel n=ansible INFO| TASK [Gathering Facts ] ****************************************************************************************************************************************************************
+2026-02-02 20:36:37,841 p=39933 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:36:38,205 p=39933 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:36:38,214 p=39933 u=daniel n=ansible INFO| TASK [Update apt cache (Debian) update_cache=True, cache_valid_time=3600] **************************************************************************************************************
+2026-02-02 20:36:40,206 p=39933 u=daniel n=ansible WARNING| [WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+
+2026-02-02 20:36:40,207 p=39933 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/playbooks/site.yml:11:13
+
+ 9         update_cache: true
+10         cache_valid_time: 3600
+11       when: ansible_os_family == "Debian"
+               ^ column 13
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:36:40,207 p=39933 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:36:52,006 p=39933 u=daniel n=ansible INFO| changed: [dev-server]
+2026-02-02 20:36:52,014 p=39933 u=daniel n=ansible INFO| TASK [Update dnf cache (RedHat) update_cache=True] *************************************************************************************************************************************
+2026-02-02 20:36:52,076 p=39933 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/playbooks/site.yml:18:13
+
+16       ansible.builtin.dnf:
+17         update_cache: true
+18       when: ansible_os_family == "RedHat"
+               ^ column 13
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:36:52,077 p=39933 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 20:36:52,078 p=39933 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 20:36:52,086 p=39933 u=daniel n=ansible INFO| TASK [Gather system facts ] ************************************************************************************************************************************************************
+2026-02-02 20:36:54,655 p=39933 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:36:55,098 p=39933 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:36:55,115 p=39933 u=daniel n=ansible INFO| TASK [ntp : Include OS-specific variables _raw_params=main.yml] ************************************************************************************************************************
+2026-02-02 20:36:55,181 p=39933 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:36:55,223 p=39933 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:36:55,262 p=39933 u=daniel n=ansible INFO| TASK [ntp : Install NTP package name={{ _ntp_package }}, state=present] ****************************************************************************************************************
+2026-02-02 20:37:44,000 p=39933 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/ntp/vars/main.yml:3:15
+
+1 ---
+2 # OS-specific variables
+3 _ntp_package: "{{ ntp_package[ansible_os_family] }}"
+                ^ column 15
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:37:44,000 p=39933 u=daniel n=ansible INFO| changed: [dev-server]
+2026-02-02 20:37:44,322 p=39933 u=daniel n=ansible INFO| changed: [prod-server]
+2026-02-02 20:37:44,328 p=39933 u=daniel n=ansible INFO| TASK [ntp : Set timezone name={{ ntp_timezone }}] **************************************************************************************************************************************
+2026-02-02 20:37:45,512 p=39933 u=daniel n=ansible INFO| changed: [dev-server]
+2026-02-02 20:37:45,946 p=39933 u=daniel n=ansible INFO| changed: [prod-server]
+2026-02-02 20:37:45,993 p=39933 u=daniel n=ansible INFO| TASK [ntp : Ensure NTP service is running and enabled name={{ _ntp_service }}, state=started, enabled=True] ****************************************************************************
+2026-02-02 20:37:47,312 p=39933 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/ntp/vars/main.yml:4:15
+
+2 # OS-specific variables
+3 _ntp_package: "{{ ntp_package[ansible_os_family] }}"
+4 _ntp_service: "{{ ntp_service[ansible_os_family] }}"
+                ^ column 15
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:37:47,314 p=39933 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:37:47,321 p=39933 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:37:47,326 p=39933 u=daniel n=ansible INFO| TASK [ntp : Wait for NTP synchronization timeout=10] ***********************************************************************************************************************************
+2026-02-02 20:37:57,938 p=39933 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:37:57,987 p=39933 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:37:57,992 p=39933 u=daniel n=ansible INFO| TASK [ntp : Check NTP synchronization status (Debian) _raw_params=ntpq -p] *************************************************************************************************************
+2026-02-02 20:37:58,413 p=39933 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/ntp/tasks/main.yml:43:9
+
+41   changed_when: false
+42   failed_when: false
+43   when: ansible_os_family == "Debian"
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:37:58,413 p=39933 u=daniel n=ansible INFO| ok: [dev-server]
+2026-02-02 20:37:58,534 p=39933 u=daniel n=ansible INFO| ok: [prod-server]
+2026-02-02 20:37:58,541 p=39933 u=daniel n=ansible INFO| TASK [ntp : Configure Chrony src=chrony.conf.j2, dest={{ _ntp_config_file }}, owner=root, group=root, mode=0644] ***********************************************************************
+2026-02-02 20:38:00,328 p=39933 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/ntp/vars/main.yml:5:19
+
+3 _ntp_package: "{{ ntp_package[ansible_os_family] }}"
+4 _ntp_service: "{{ ntp_service[ansible_os_family] }}"
+5 _ntp_config_file: "{{ ntp_config_file[ansible_os_family] }}"
+                    ^ column 19
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:38:00,329 p=39933 u=daniel n=ansible INFO| changed: [dev-server]
+2026-02-02 20:38:00,744 p=39933 u=daniel n=ansible INFO| changed: [prod-server]
+2026-02-02 20:38:00,758 p=39933 u=daniel n=ansible INFO| TASK [ntp : Check Chrony synchronization status (RedHat) _raw_params=chronyc tracking] *************************************************************************************************
+2026-02-02 20:38:00,796 p=39933 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/ntp/tasks/main.yml:65:9
+
+63   changed_when: false
+64   failed_when: false
+65   when: ansible_os_family == "RedHat"
+           ^ column 9
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:38:00,797 p=39933 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 20:38:00,819 p=39933 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 20:38:00,842 p=39933 u=daniel n=ansible INFO| TASK [ntp : Display NTP status var=ntp_status.stdout_lines] ****************************************************************************************************************************
+2026-02-02 20:38:00,912 p=39933 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/ntp/tasks/main.yml:74:7
+
+72     var: ntp_status.stdout_lines
+73   when:
+74     - ansible_os_family == "Debian"
+         ^ column 7
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:38:00,918 p=39933 u=daniel n=ansible INFO| ok: [dev-server] => {
+    "ntp_status.stdout_lines": []
+}
+2026-02-02 20:38:00,918 p=39933 u=daniel n=ansible INFO| ok: [prod-server] => {
+    "ntp_status.stdout_lines": []
+}
+2026-02-02 20:38:00,923 p=39933 u=daniel n=ansible INFO| TASK [ntp : Display Chrony status var=chrony_status.stdout_lines] **********************************************************************************************************************
+2026-02-02 20:38:00,956 p=39933 u=daniel n=ansible INFO| [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Origin: /home/daniel/ansible-lab/roles/ntp/tasks/main.yml:84:7
+
+82     var: chrony_status.stdout_lines
+83   when:
+84     - ansible_os_family == "RedHat"
+         ^ column 7
+
+Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+
+
+2026-02-02 20:38:00,956 p=39933 u=daniel n=ansible INFO| skipping: [prod-server]
+2026-02-02 20:38:00,973 p=39933 u=daniel n=ansible INFO| skipping: [dev-server]
+2026-02-02 20:38:01,034 p=39933 u=daniel n=ansible INFO| RUNNING HANDLER [ntp : Restart NTP service name={{ _ntp_service }}, state=restarted] ***************************************************************************************************
+2026-02-02 20:38:01,745 p=39933 u=daniel n=ansible INFO| changed: [dev-server]
+2026-02-02 20:38:07,129 p=39933 u=daniel n=ansible INFO| changed: [prod-server]
+2026-02-02 20:38:07,137 p=39933 u=daniel n=ansible INFO| TASK [Display completion message msg=Configuration complete for {{ inventory_hostname }}] **********************************************************************************************
+2026-02-02 20:38:07,254 p=39933 u=daniel n=ansible INFO| ok: [prod-server] => {
+    "msg": "Configuration complete for prod-server"
+}
+2026-02-02 20:38:07,256 p=39933 u=daniel n=ansible INFO| ok: [dev-server] => {
+    "msg": "Configuration complete for dev-server"
+}
+2026-02-02 20:38:07,259 p=39933 u=daniel n=ansible INFO| PLAY [Configure web servers] ***********************************************************************************************************************************************************
+2026-02-02 20:38:07,263 p=39933 u=daniel n=ansible INFO| PLAY RECAP *****************************************************************************************************************************************************************************
+2026-02-02 20:38:07,264 p=39933 u=daniel n=ansible INFO| dev-server                 : ok=13   changed=5    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+2026-02-02 20:38:07,264 p=39933 u=daniel n=ansible INFO| prod-server                : ok=13   changed=4    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   

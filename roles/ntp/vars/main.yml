@@ -1,0 +1,5 @@
+---
+# OS-specific variables
+_ntp_package: "{{ ntp_package[ansible_os_family] }}"
+_ntp_service: "{{ ntp_service[ansible_os_family] }}"
+_ntp_config_file: "{{ ntp_config_file[ansible_os_family] }}"

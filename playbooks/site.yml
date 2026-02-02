@@ -1,0 +1,66 @@
+---
+- name: Configure all servers
+  hosts: all
+  become: true
+
+  pre_tasks:
+    - name: Update apt cache (Debian)
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+      when: ansible_os_family == "Debian"
+      tags:
+        - always
+
+    - name: Update dnf cache (RedHat)
+      ansible.builtin.dnf:
+        update_cache: true
+      when: ansible_os_family == "RedHat"
+      tags:
+        - always
+
+    - name: Gather system facts
+      ansible.builtin.setup:
+      tags:
+        - always
+
+  roles:
+    - role: ntp
+      tags:
+        - ntp
+
+    - role: users
+      tags:
+        - users
+
+    - role: iptables
+      tags:
+        - firewall
+        - iptables
+
+    - role: docker
+      tags:
+        - docker
+
+  post_tasks:
+    - name: Display completion message
+      ansible.builtin.debug:
+        msg: "Configuration complete for {{ inventory_hostname }}"
+      tags:
+        - always
+
+- name: Configure web servers
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Ensure web directory exists
+      ansible.builtin.file:
+        path: /var/www/html
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: '0755'
+      when: ansible_os_family == "Debian"
+      tags:
+        - web

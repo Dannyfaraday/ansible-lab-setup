@@ -1,0 +1,145 @@
+---
+- name: Include encrypted variables
+  ansible.builtin.include_vars:
+    file: secrets.yml
+  tags:
+    - docker
+    - secrets
+
+- name: Install Docker dependencies
+  ansible.builtin.package:
+    name:
+      - apt-transport-https
+      - ca-certificates
+      - curl
+      - gnupg
+      - lsb-release
+    state: present
+  when: ansible_os_family == "Debian"
+  tags:
+    - docker
+    - packages
+
+- name: Install Docker dependencies (Fedora)
+  ansible.builtin.package:
+    name:
+      - dnf-plugins-core
+    state: present
+  when: ansible_os_family == "RedHat"
+  tags:
+    - docker
+    - packages
+
+- name: Add Docker GPG key (Ubuntu)
+  ansible.builtin.apt_key:
+    url: https://download.docker.com/linux/ubuntu/gpg
+    state: present
+  when: ansible_os_family == "Debian"
+  tags:
+    - docker
+
+- name: Add Docker repository (Ubuntu)
+  ansible.builtin.apt_repository:
+    repo: "deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+    state: present
+  when: ansible_os_family == "Debian"
+  tags:
+    - docker
+
+- name: Add Docker repository (Fedora)
+  ansible.builtin.command:
+    cmd: dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
+  when: ansible_os_family == "RedHat"
+  changed_when: false
+  tags:
+    - docker
+
+- name: Install Docker
+  ansible.builtin.package:
+    name:
+      - "{{ docker_package }}"
+      - docker-ce-cli
+      - containerd.io
+      - docker-buildx-plugin
+    state: present
+  notify: Restart Docker
+  tags:
+    - docker
+    - packages
+
+- name: Ensure Docker config directory exists
+  ansible.builtin.file:
+    path: /etc/docker
+    state: directory
+    mode: '0755'
+  tags:
+    - docker
+
+- name: Configure Docker daemon
+  ansible.builtin.copy:
+    content: "{{ docker_daemon_config | to_nice_json }}"
+    dest: /etc/docker/daemon.json
+    mode: '0644'
+  notify: Restart Docker
+  tags:
+    - docker
+    - config
+
+- name: Ensure Docker service is started and enabled
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+  tags:
+    - docker
+
+- name: Add users to docker group
+  ansible.builtin.user:
+    name: "{{ item }}"
+    groups: docker
+    append: true
+  loop: "{{ docker_users }}"
+  when: docker_users is defined and docker_users | length > 0
+  tags:
+    - docker
+    - users
+
+- name: Install Docker Compose
+  ansible.builtin.get_url:
+    url: "https://github.com/docker/compose/releases/download/v{{ docker_compose_version }}/docker-compose-linux-x86_64"
+    dest: /usr/local/bin/docker-compose
+    mode: '0755'
+  when: docker_install_compose
+  tags:
+    - docker
+    - compose
+
+- name: Log in to Docker registry
+  community.docker.docker_login:
+    registry_url: "{{ docker_registry_url }}"
+    username: "{{ docker_registry_username }}"
+    password: "{{ docker_registry_password }}"
+  when:
+    - docker_registry_username is defined
+    - docker_registry_password is defined
+    - docker_registry_username | length > 0
+  no_log: true
+  tags:
+    - docker
+    - registry
+
+- name: Deploy Docker containers
+  community.docker.docker_container:
+    name: "{{ item.name }}"
+    image: "{{ item.image }}"
+    state: "{{ item.state | default('started') }}"
+    ports: "{{ item.ports | default([]) }}"
+    volumes: "{{ item.volumes | default([]) }}"
+    env: "{{ item.env | default({}) }}"
+    restart_policy: "{{ item.restart_policy | default('unless-stopped') }}"
+    networks: "{{ item.networks | default([]) }}"
+  loop: "{{ docker_containers }}"
+  when: docker_containers is defined and docker_containers | length > 0
+  tags:
+    - docker
+    - containers

@@ -1,0 +1,26 @@
+---
+# Docker installation defaults
+
+docker_edition: ce
+docker_package: "docker-{{ docker_edition }}"
+docker_install_compose: true
+docker_compose_version: "2.24.5"
+
+# Docker daemon configuration
+docker_daemon_config:
+  log-driver: "json-file"
+  log-opts:
+    max-size: "10m"
+    max-file: "3"
+  storage-driver: overlay2
+
+# Users to add to docker group
+docker_users: []
+
+# Docker containers to deploy
+docker_containers: []
+
+# Docker registry credentials (will be encrypted)
+docker_registry_url: ""
+docker_registry_username: ""
+docker_registry_password: ""

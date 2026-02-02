@@ -1,0 +1,5 @@
+---
+- name: Restart NTP service
+  ansible.builtin.service:
+    name: "{{ _ntp_service }}"
+    state: restarted

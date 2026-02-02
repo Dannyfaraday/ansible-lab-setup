@@ -1,0 +1,24 @@
+---
+# Default variables for user management role
+# These can be overridden in group_vars or host_vars
+
+# List of users to create
+users_list: []
+
+# List of groups to create
+groups_list: []
+
+# Default shell for users
+default_shell: /bin/bash
+
+# Whether to create home directories
+create_home: true
+
+# Default password (hashed) - should be overridden
+default_password: "!"  # Locked account
+
+# SSH key management
+manage_ssh_keys: true
+
+# Users to remove
+users_to_remove: []

@@ -1,0 +1,88 @@
+---
+- name: Include OS-specific variables
+  ansible.builtin.include_vars: "main.yml"
+  tags:
+    - ntp
+
+- name: Install NTP package
+  ansible.builtin.package:
+    name: "{{ _ntp_package }}"
+    state: present
+  tags:
+    - ntp
+    - packages
+
+- name: Set timezone
+  community.general.timezone:
+    name: "{{ ntp_timezone }}"
+  notify: Restart NTP service
+  tags:
+    - ntp
+    - timezone
+
+
+- name: Ensure NTP service is running and enabled
+  ansible.builtin.service:
+    name: "{{ _ntp_service }}"
+    state: started
+    enabled: true
+  tags:
+    - ntp
+
+- name: Wait for NTP synchronization
+  ansible.builtin.wait_for:
+    timeout: 10
+  tags:
+    - ntp
+
+- name: Check NTP synchronization status (Debian)
+  ansible.builtin.command: ntpq -p
+  register: ntp_status
+  changed_when: false
+  failed_when: false
+  when: ansible_os_family == "Debian"
+  tags:
+    - ntp
+    - check
+
+- name: Configure Chrony
+  ansible.builtin.template:
+    src: chrony.conf.j2
+    dest: "{{ _ntp_config_file }}"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart NTP service
+  tags:
+    - ntp
+    - config
+
+- name: Check Chrony synchronization status (RedHat)
+  ansible.builtin.command: chronyc tracking
+  register: chrony_status
+  changed_when: false
+  failed_when: false
+  when: ansible_os_family == "RedHat"
+  tags:
+    - ntp
+    - check
+
+- name: Display NTP status
+  ansible.builtin.debug:
+    var: ntp_status.stdout_lines
+  when:
+    - ansible_os_family == "Debian"
+    - ntp_status is defined
+  tags:
+    - ntp
+    - check
+
+- name: Display Chrony status
+  ansible.builtin.debug:
+    var: chrony_status.stdout_lines
+  when:
+    - ansible_os_family == "RedHat"
+    - chrony_status is defined
+  tags:
+    - ntp
+    - check

@@ -1,0 +1,28 @@
+# NTP configuration file
+# Managed by Ansible - DO NOT EDIT MANUALLY
+
+# Drift file
+driftfile {{ ntp_driftfile }}
+
+# Statistics
+{% if ntp_statistics %}
+statistics loopstats peerstats clockstats
+filegen loopstats file loopstats type day enable
+filegen peerstats file peerstats type day enable
+filegen clockstats file clockstats type day enable
+{% endif %}
+
+# NTP servers
+{% for server in ntp_servers %}
+server {{ server }} iburst
+{% endfor %}
+
+# Restrict access
+{% if ntp_restrict_default %}
+restrict default kod notrap nomodify nopeer noquery limited
+restrict 127.0.0.1
+restrict ::1
+{% endif %}
+
+# Allow local network (customize as needed)
+restrict 192.168.0.0 mask 255.255.0.0 nomodify notrap

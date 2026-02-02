@@ -1,0 +1,7 @@
+---
+# Internal role variables
+valid_shells:
+  - /bin/bash
+  - /bin/sh
+  - /bin/zsh
+  - /bin/fish

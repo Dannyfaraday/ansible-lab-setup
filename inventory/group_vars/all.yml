@@ -1,0 +1,52 @@
+---
+# Global user and group configuration
+
+groups_list:
+  - name: developers
+    gid: 3000
+  - name: operators
+    gid: 3001
+  - name: docker
+    gid: 3002
+
+users_list:
+  - name: devuser
+    uid: 2000
+    group: developers
+    groups:
+      - developers
+      - docker
+    shell: /bin/bash
+    sudo: true
+    sudo_nopasswd: false
+    ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... devuser@workstation"
+
+  - name: opsuser
+    uid: 2001
+    group: operators
+    groups:
+      - operators
+    shell: /bin/bash
+    sudo: true
+    sudo_nopasswd: true
+    ssh_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... opsuser@workstation"
+
+# Docker configuration
+docker_users:
+  - devuser
+  - opsuser
+
+docker_containers:
+  - name: nginx-web
+    image: nginx:latest
+    state: started
+    ports:
+      - "8080:80"
+    volumes:
+      - /var/www/html:/usr/share/nginx/html:ro
+    
+  - name: redis-cache
+    image: redis:alpine
+    state: started
+    ports:
+      - "6379:6379"

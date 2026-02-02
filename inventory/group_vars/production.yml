@@ -1,0 +1,7 @@
+---
+# Production-specific NTP settings
+ntp_timezone: America/New_York
+ntp_servers:
+  - time.nist.gov
+  - time-a.nist.gov
+  - time-b.nist.gov
